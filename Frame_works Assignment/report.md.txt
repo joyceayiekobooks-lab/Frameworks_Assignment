@@ -1,0 +1,33 @@
+# COVID-19 Research Data Analysis Report
+
+## 1. Introduction
+This report presents insights from the CORD-19 dataset. The goal is to explore key trends in the research publications, including publication years, authorship, and journals.
+
+## 2. Data Overview
+- **Dataset used:** metadata.csv (CORD-19)
+- **Columns analyzed:** title, authors, publish_time, journal
+- **Total entries:** (to be filled after analysis)
+
+## 3. Data Cleaning
+- Removed rows with missing publication dates or titles
+- Dropped duplicates
+- Standardized author and journal names
+
+## 4. Findings and Insights
+### 📅 Publication Trends
+(Add a brief summary — e.g., most papers were published in 2020 due to the pandemic.)
+
+### 🧑‍🔬 Top Authors
+(Add top 5 authors by publication count.)
+
+### 📰 Top Journals
+(List most common journals publishing COVID-19 research.)
+
+### 🧩 Keyword Trends (if analyzed)
+(Add common keywords from titles or abstracts.)
+
+## 5. Conclusion
+Summarize what you found — e.g., “The research output peaked in 2020, with most papers focusing on virology and public health. The most active journals were ...”
+
+## 6. References
+Dataset Source: [CORD-19 Research Dataset](https://www.kaggle.com/allen-institute-for-ai/CORD-19-research-challenge)

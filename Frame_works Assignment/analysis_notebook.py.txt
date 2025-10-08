@@ -1,0 +1,40 @@
+# Step 1: Import libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import os
+
+# Step 2: Load the dataset
+# Make sure the file "metadata.csv" is in the data/ folder
+data_path = "data/metadata.csv"
+data = pd.read_csv(data_path)
+
+# Step 3: Display a quick preview
+print("Preview of the dataset:")
+print(data.head())
+
+# Step 4: Convert publish_time to datetime format
+# Some rows may have missing or incorrect dates, so we use 'errors=coerce'
+data['publish_time'] = pd.to_datetime(data['publish_time'], errors='coerce')
+
+# Step 5: Create a new column for the publication year
+data['publish_year'] = data['publish_time'].dt.year
+
+# Step 6: Count papers published each year
+year_counts = data['publish_year'].value_counts().sort_index()
+
+# Step 7: Make a folder to save our charts
+os.makedirs("figures", exist_ok=True)
+
+# Step 8: Plot the results
+plt.figure(figsize=(8, 4))
+year_counts.plot(kind='bar', color='skyblue', edgecolor='black')
+plt.title("Publications by Year")
+plt.xlabel("Year")
+plt.ylabel("Number of Publications")
+plt.tight_layout()
+
+# Step 9: Save the plot in the 'figures' folder
+plt.savefig("figures/publications_by_year.png")
+plt.show()
+
+print("\nChart saved as 'figures/publications_by_year.png'")
